@@ -402,5 +402,5 @@ if(wave){
   document.querySelector('[data-end]').textContent=wave===1?'Выбери формат участия по цене до 15 января.':'Выбери формат участия.';
 }
 for(const b of document.querySelectorAll('[data-go]'))b.addEventListener('click',()=>document.querySelector(b.dataset.go).scrollIntoView({behavior:'smooth'}));
-for(const b of document.querySelectorAll('[data-pay]'))b.addEventListener('click',()=>location.assign(PAY+b.dataset.pay));
+for(const b of document.querySelectorAll('[data-pay]'))b.addEventListener('click',()=>{const u=[...new URLSearchParams(location.search)].filter(([k])=>k.startsWith('utm_')).map(([k,v])=>'&'+k+'='+encodeURIComponent(v)).join('');location.assign(PAY+b.dataset.pay+u);});
 </script></body></html>
